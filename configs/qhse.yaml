@@ -1,0 +1,60 @@
+# Aturan sistem QHSE. Sistem mulai dalam mode shadow: hazard dicatat, alert tidak dikirim.
+mode: shadow                    # shadow atau live
+
+matrix:
+  approved_by: null             # isi nama pejabat HSE. Mode live ditolak selama masih kosong.
+  approved_date: null
+  alert_threshold: 10           # CONTOH, tetapkan bersama HSE PBMM
+  # Likelihood dihitung dari jumlah kejadian terverifikasi pada window_days terakhir. CONTOH.
+  window_days: 30
+  likelihood_bands:             # [jumlah minimal, nilai L]
+    - [0, 1]
+    - [1, 2]
+    - [3, 3]
+    - [6, 4]
+    - [10, 5]
+  severity:                     # CONTOH, bukan nilai resmi HSE PBMM
+    no_helmet: 4
+    no_gloves: 2
+    no_boots: 3
+    no_goggle: 3
+    person_in_machine_zone: 5
+    person_under_load: 5
+    person_near_mooring: 5
+
+jobs:                           # CONTOH. Isi sesuai daftar pekerjaan HSE.
+  - Periodic Service
+  - Cleaning Bottom Guard
+  - Engine Overheat
+  - Bongkar muat
+  - Mooring
+
+job_risk:
+  min_jobs: 10                  # USULAN. Di bawah ini peluang belum ditampilkan
+
+detection:
+  backend: ultralytics          # ultralytics atau rfdetr
+  weights: models/ppe_baseline.pt
+  image_size: 640
+  alert_confidence: 0.60        # di bawah ini masuk antrean cek gambar
+  review_confidence: 0.35       # di bawah ini diabaikan
+  persist_frames: 3             # hazard harus terlihat di 3 dari 5 frame terakhir
+  window_frames: 5
+  cooldown_seconds: 120
+
+retention_days: 30              # USULAN, sesuaikan kebijakan data pribadi perusahaan
+
+shifts:                         # CONTOH, sesuaikan jadwal shift PBMM
+  - {name: Siang, start: "07:00", end: "19:00"}
+  - {name: Malam, start: "19:00", end: "07:00"}
+
+cameras:
+  - id: CAM-01
+    name: Contoh dek parkir unit
+    source: data/sample.mp4     # file video, nomor webcam, atau env:CAM_01_SOURCE untuk alamat RTSP di .env
+    timezone_offset_hours: 8    # WITA
+    permit:                     # tanpa izin yang masih berlaku, kamera tidak merekam
+      number: null
+      valid_until: null
+    zones:                      # titik poligon 0 sampai 1 dari lebar dan tinggi gambar
+      - {name: Zona alat berat, hazard: person_in_machine_zone, polygon: [[0.45, 0.35], [0.98, 0.35], [0.98, 0.98], [0.45, 0.98]]}

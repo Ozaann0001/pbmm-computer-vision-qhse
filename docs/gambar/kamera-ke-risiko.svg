@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" role="img" aria-label="Kamera menandai pekerja tanpa helmet dan pekerja di zona alat berat, lalu matriks likelihood kali severity memberi bobot 12." font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<title>Kamera menandai pekerja tanpa helmet dan pekerja di zona alat berat, lalu matriks likelihood kali severity memberi bobot 12.</title>
+<rect width="1200" height="500" rx="10" fill="#17212b"/>
+<text x="48" y="62" font-size="28" fill="#edf2f5" font-weight="600" text-anchor="start">Dari gambar kamera ke bobot risiko</text>
+<text x="48" y="94" font-size="18" fill="#aebdc9" font-weight="400" text-anchor="start">Kamera menandai hazard, matriks L x S memberi bobot, lalu Foreman atau QHSE yang memutuskan.</text>
+<rect x="48" y="124" width="620" height="336" fill="#33485a"/>
+<rect x="48" y="250" width="620" height="210" fill="#46545f"/>
+<path d="M348 250 H668 V460 H300 Z" fill="#ff9a3d" fill-opacity=".18" stroke="#ff9a3d" stroke-width="2.5" stroke-dasharray="9 6"/>
+<text x="364" y="278" font-size="17" fill="#ffb067" font-weight="600" text-anchor="start">Zona alat berat</text>
+<g fill="#d9a514"><path d="M500 300 h70 v44 h64 v52 H470 v-52 h30 z"/><rect x="440" y="340" width="16" height="84"/></g><rect x="512" y="310" width="46" height="32" fill="#22303d"/><rect x="462" y="396" width="184" height="42" rx="21" fill="#17212b"/>
+<g transform="translate(150,440)"><path d="M-13 0 L-10 -58 H10 L13 0 H4 L0 -46 L-4 0 Z" fill="#1f3a5c"/><path d="M-17 -104 H17 L14 -56 H-14 Z" fill="#e8622a"/><path d="M-16 -84 H16 V-78 H-16 Z" fill="#edf2d0"/><circle cx="0" cy="-116" r="11" fill="#c99b74"/><path d="M-13 -117 A13 13 0 0 1 13 -117 Z" fill="#f2c230"/></g>
+<g transform="translate(258,425)"><path d="M-13 0 L-10 -58 H10 L13 0 H4 L0 -46 L-4 0 Z" fill="#1f3a5c"/><path d="M-17 -104 H17 L14 -56 H-14 Z" fill="#e8622a"/><path d="M-16 -84 H16 V-78 H-16 Z" fill="#edf2d0"/><circle cx="0" cy="-116" r="11" fill="#c99b74"/><path d="M-13 -117 A13 13 0 0 1 13 -117 Z" fill="#2a2a2e"/></g>
+<g transform="translate(392,448)"><path d="M-13 0 L-10 -58 H10 L13 0 H4 L0 -46 L-4 0 Z" fill="#1f3a5c"/><path d="M-17 -104 H17 L14 -56 H-14 Z" fill="#e8622a"/><path d="M-16 -84 H16 V-78 H-16 Z" fill="#edf2d0"/><circle cx="0" cy="-116" r="11" fill="#c99b74"/><path d="M-13 -117 A13 13 0 0 1 13 -117 Z" fill="#f2c230"/></g>
+<rect x="228" y="286" width="60" height="146" fill="none" stroke="#c93a2c" stroke-width="3"/><rect x="226.5" y="260" width="117" height="26" fill="#c93a2c"/><text x="234" y="279" font-size="15" fill="#fff" font-weight="600" text-anchor="start">Tanpa helmet</text>
+<rect x="362" y="309" width="60" height="146" fill="none" stroke="#c93a2c" stroke-width="3"/><rect x="360.5" y="283" width="100" height="26" fill="#c93a2c"/><text x="368" y="302" font-size="15" fill="#fff" font-weight="600" text-anchor="start">Masuk zona</text>
+<text x="905.0" y="138" font-size="16" fill="#aebdc9" font-weight="400" text-anchor="middle">Severity</text>
+<text x="748" y="188" font-size="16" fill="#aebdc9" font-weight="400" text-anchor="end">5</text>
+<rect x="760" y="152" width="54" height="54" fill="#4b5f70"/><text x="787" y="185" font-size="17" fill="#fff" font-weight="600" text-anchor="middle">5</text>
+<rect x="818" y="152" width="54" height="54" fill="#b8651c"/><text x="845" y="185" font-size="17" fill="#fff" font-weight="600" text-anchor="middle">10</text>
+<rect x="876" y="152" width="54" height="54" fill="#c93a2c"/><text x="903" y="185" font-size="17" fill="#fff" font-weight="600" text-anchor="middle">15</text>
+<rect x="934" y="152" width="54" height="54" fill="#c93a2c"/><text x="961" y="185" font-size="17" fill="#fff" font-weight="600" text-anchor="middle">20</text>
+<rect x="992" y="152" width="54" height="54" fill="#c93a2c"/><text x="1019" y="185" font-size="17" fill="#fff" font-weight="600" text-anchor="middle">25</text>
+<text x="748" y="246" font-size="16" fill="#aebdc9" font-weight="400" text-anchor="end">4</text>
+<rect x="760" y="210" width="54" height="54" fill="#2f4252"/><text x="787" y="243" font-size="17" fill="#fff" font-weight="600" text-anchor="middle">4</text>
+<rect x="818" y="210" width="54" height="54" fill="#4b5f70"/><text x="845" y="243" font-size="17" fill="#fff" font-weight="600" text-anchor="middle">8</text>
+<rect x="876" y="210" width="54" height="54" fill="#b8651c"/><text x="903" y="243" font-size="17" fill="#fff" font-weight="600" text-anchor="middle">12</text>
+<rect x="934" y="210" width="54" height="54" fill="#c93a2c"/><text x="961" y="243" font-size="17" fill="#fff" font-weight="600" text-anchor="middle">16</text>
+<rect x="992" y="210" width="54" height="54" fill="#c93a2c"/><text x="1019" y="243" font-size="17" fill="#fff" font-weight="600" text-anchor="middle">20</text>
+<text x="748" y="304" font-size="16" fill="#aebdc9" font-weight="400" text-anchor="end">3</text>
+<rect x="760" y="268" width="54" height="54" fill="#2f4252"/><text x="787" y="301" font-size="17" fill="#fff" font-weight="600" text-anchor="middle">3</text>
+<rect x="818" y="268" width="54" height="54" fill="#4b5f70"/><text x="845" y="301" font-size="17" fill="#fff" font-weight="600" text-anchor="middle">6</text>
+<rect x="876" y="268" width="54" height="54" fill="#4b5f70"/><text x="903" y="301" font-size="17" fill="#fff" font-weight="600" text-anchor="middle">9</text>
+<rect x="934" y="268" width="54" height="54" fill="#b8651c" stroke="#fff" stroke-width="4"/><text x="961" y="301" font-size="17" fill="#fff" font-weight="600" text-anchor="middle">12</text>
+<rect x="992" y="268" width="54" height="54" fill="#c93a2c"/><text x="1019" y="301" font-size="17" fill="#fff" font-weight="600" text-anchor="middle">15</text>
+<text x="748" y="362" font-size="16" fill="#aebdc9" font-weight="400" text-anchor="end">2</text>
+<rect x="760" y="326" width="54" height="54" fill="#2f4252"/><text x="787" y="359" font-size="17" fill="#fff" font-weight="600" text-anchor="middle">2</text>
+<rect x="818" y="326" width="54" height="54" fill="#2f4252"/><text x="845" y="359" font-size="17" fill="#fff" font-weight="600" text-anchor="middle">4</text>
+<rect x="876" y="326" width="54" height="54" fill="#4b5f70"/><text x="903" y="359" font-size="17" fill="#fff" font-weight="600" text-anchor="middle">6</text>
+<rect x="934" y="326" width="54" height="54" fill="#4b5f70"/><text x="961" y="359" font-size="17" fill="#fff" font-weight="600" text-anchor="middle">8</text>
+<rect x="992" y="326" width="54" height="54" fill="#b8651c"/><text x="1019" y="359" font-size="17" fill="#fff" font-weight="600" text-anchor="middle">10</text>
+<text x="748" y="420" font-size="16" fill="#aebdc9" font-weight="400" text-anchor="end">1</text>
+<rect x="760" y="384" width="54" height="54" fill="#2f4252"/><text x="787" y="417" font-size="17" fill="#fff" font-weight="600" text-anchor="middle">1</text>
+<rect x="818" y="384" width="54" height="54" fill="#2f4252"/><text x="845" y="417" font-size="17" fill="#fff" font-weight="600" text-anchor="middle">2</text>
+<rect x="876" y="384" width="54" height="54" fill="#2f4252"/><text x="903" y="417" font-size="17" fill="#fff" font-weight="600" text-anchor="middle">3</text>
+<rect x="934" y="384" width="54" height="54" fill="#2f4252"/><text x="961" y="417" font-size="17" fill="#fff" font-weight="600" text-anchor="middle">4</text>
+<rect x="992" y="384" width="54" height="54" fill="#4b5f70"/><text x="1019" y="417" font-size="17" fill="#fff" font-weight="600" text-anchor="middle">5</text>
+<text transform="rotate(-90 722 297.0)" x="722" y="297.0" font-size="16" fill="#aebdc9" font-weight="400" text-anchor="middle">Likelihood</text>
+<text x="1064" y="290" font-size="18" fill="#edf2f5" font-weight="600" text-anchor="start">L 3 x S 4 = 12</text>
+<text x="1064" y="314" font-size="16" fill="#aebdc9" font-weight="400" text-anchor="start">Di atas ambang 10</text>
+</svg>

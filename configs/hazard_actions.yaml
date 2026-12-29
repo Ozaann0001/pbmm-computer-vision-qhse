@@ -1,0 +1,43 @@
+# Tindakan per hazard. Setiap tindakan wajib menyebut dokumen dan butirnya.
+# Hazard tanpa tindakan berdokumen otomatis dijawab "Eskalasi ke HSE".
+# Dokumen di bawah ini CONTOH. Ganti nomor, judul, tahun, dan butirnya dengan JSA perusahaan yang berlaku.
+immediate: Hentikan pekerjaan dan pindahkan pekerja ke area aman
+
+documents:
+  JSA-01: {number: JSA-CONTOH-01, title: Periodic Service, year: 2026}
+  JSA-02: {number: JSA-CONTOH-02, title: Cleaning Bottom Guard, year: 2026}
+
+hazards:
+  no_helmet:
+    label: Pekerja tanpa safety helmet
+    actions:
+      - {text: Pakai safety helmet sebelum kerja dilanjutkan, refs: [{doc: JSA-01, item: '1.1'}, {doc: JSA-02, item: '1.1'}]}
+    video: null
+  no_gloves:
+    label: Pekerja tanpa safety gloves
+    actions:
+      - {text: Pakai safety gloves sebelum kerja dilanjutkan, refs: [{doc: JSA-01, item: '1.1'}, {doc: JSA-02, item: '1.1'}]}
+    video: null
+  no_boots:
+    label: Pekerja tanpa safety shoes
+    actions:
+      - {text: Pakai safety shoes sebelum kerja dilanjutkan, refs: [{doc: JSA-01, item: '1.1'}, {doc: JSA-02, item: '1.1'}]}
+    video: null
+  no_goggle:
+    label: Pekerja tanpa safety glasses
+    actions:
+      - {text: Pakai safety glasses sebelum kerja dilanjutkan, refs: [{doc: JSA-01, item: '1.1'}, {doc: JSA-02, item: '1.1'}]}
+    video: null
+  person_in_machine_zone:
+    label: Pekerja masuk zona alat berat
+    actions:
+      - {text: Tempatkan area kerja di lokasi yang aman, refs: [{doc: JSA-01, item: '1.2'}, {doc: JSA-02, item: '1.2'}]}
+    video: null
+  person_under_load:
+    label: Pekerja di bawah beban angkat
+    actions: []
+    video: null
+  person_near_mooring:
+    label: Pekerja dekat mooring rope
+    actions: []
+    video: null

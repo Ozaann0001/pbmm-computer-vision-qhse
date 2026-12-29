@@ -1,0 +1,67 @@
+# Operasi harian
+
+## Jadwal
+
+Container `jobs` menghitung ulang alert dan menghapus gambar QHSE lama setiap jam. Tanpa Docker, jadwalkan `pbmm jobs`.
+
+| Kapan | Siapa | Apa |
+|---|---|---|
+| Setiap shift | QHSE | Cek antrean hazard, tandai benar atau salah |
+| Setiap bulan | IT | Uji restore backup, pasang update keamanan |
+
+## Kunci akses
+
+Buat satu kunci untuk satu orang, bukan satu kunci per peran. Nama pada kunci tercatat saat hazard diverifikasi.
+Untuk mencabut akses, hapus kuncinya dari `PBMM_API_KEYS` di `.env`, lalu jalankan `docker compose up -d`.
+
+## Kamera
+
+1. QHSE mengisi nomor izin dan masa berlaku di `configs/qhse.yaml`. Tanpa izin yang berlaku, kamera tidak merekam.
+2. Isi alamat RTSP di `CAM_01_SOURCE` pada `.env`, ubah `source` menjadi `env:CAM_01_SOURCE`, simpan model di folder `models`, dan samakan `EXTRAS` di `docker-compose.yml` dengan `backend` di `configs/qhse.yaml`.
+3. Jalankan `docker compose --profile kamera up -d --build`. Container kamera memakai database dan penyimpanan yang sama dengan web.
+4. Kalau server punya GPU, buka komentar `gpus: all` di `docker-compose.yml`.
+5. Tambah satu service seperti `kamera` untuk setiap kamera baru.
+
+Mode awal adalah `shadow`: hazard dicatat tetapi alert tidak dikirim. Ubah ke `live` hanya setelah matriks risiko ditandatangani HSE dan `matrix.approved_by` diisi.
+Aplikasi menolak mode `live` kalau nama itu kosong.
+
+## Mengganti model
+
+1. Simpan model lama dengan tanggalnya.
+2. Salin model baru ke `models/`. Sesuaikan `backend` dan `weights` di `configs/qhse.yaml`.
+3. Jalankan `docker compose --profile kamera restart kamera`.
+4. Cek antrean QHSE. Kalau hasilnya lebih buruk, kembalikan file lama.
+
+## Keamanan
+
+- Isi `.env` hanya di server. File itu, data perusahaan, foto, model, dan backup sudah dikecualikan dari git. Jalankan `chmod 600 .env`.
+- Kalau kunci atau password pernah masuk git atau chat, ganti segera. Menghapus filenya saja tidak cukup.
+- Aplikasi hanya terbuka di `127.0.0.1`. Pasang reverse proxy HTTPS di depannya, batasi ukuran upload di proxy (30 MB cukup), dan batasi percobaan masuk per alamat IP.
+- `PBMM_DEV=1` membuka semua akses tanpa kunci. Jangan dipakai di server.
+- Buka file model hanya dari sumber internal, karena file `.joblib` dan `.pt` bisa menjalankan kode saat dibuka.
+- Alamat kamera berisi password, jadi simpan di `.env`. Aplikasi menolak alamat dengan password yang ditulis di `configs/qhse.yaml`.
+
+## Backup dan restore
+
+```bash
+docker compose exec -T db pg_dump -U pbmm pbmm | gzip > backup_$(date +%F).sql.gz
+docker run --rm -v pbmm-qhse_storage:/s -v "$PWD":/b alpine tar czf /b/storage_$(date +%F).tgz -C /s .
+
+# Restore. Perintah ini menghapus isi database yang sekarang.
+docker compose stop web jobs
+docker compose exec -T db dropdb -U pbmm pbmm
+docker compose exec -T db createdb -U pbmm pbmm
+gunzip -c backup_2027-01-31.sql.gz | docker compose exec -T db psql -q -U pbmm pbmm
+docker compose start web jobs
+```
+
+Backup storage berisi foto pekerja. Simpan dengan akses terbatas dan hapus sesuai masa simpan yang sama.
+
+## Kalau ada masalah
+
+| Gejala | Cek |
+|---|---|
+| Web tidak healthy | `docker compose logs web` |
+| Semua orang ditolak masuk | `PBMM_API_KEYS`: format `nama:peran:kunci`, kunci minimal 24 karakter |
+| Alert tidak terkirim | `ALERT_WEBHOOK_URL`. Alert yang gagal dikirim ulang pada jadwal berikutnya |
+| Kamera berhenti dengan pesan izin | Masa berlaku izin di `configs/qhse.yaml` |
