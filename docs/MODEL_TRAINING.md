@@ -1,4 +1,4 @@
-# Pelatihan model
+# Model training
 
 Model ini wajib ada supaya kamera bisa mendeteksi hazard.
 
@@ -25,7 +25,7 @@ python -m pbmm.qhse.dataset --manifest data/apd/manifest.csv --names person helm
 # RF-DETR (disarankan)
 python -m pbmm.qhse.train rfdetr --data datasets/apd/data.yaml --out models/ppe_pbmm.pth --epochs 60 --batch 4
 python -m pbmm.qhse.evaluate --backend rfdetr --weights models/ppe_pbmm.pth --data datasets/apd/data.yaml \
-    --data-source pbmm --out models/ppe_pbmm.laporan.json
+    --data-source pbmm --out models/ppe_pbmm.report.json
 
 # YOLO, hanya setelah lisensinya disetujui
 python -m pbmm.qhse.train yolo --data datasets/apd/data.yaml --weights yolo11s.pt --out models/ppe_pbmm.pt
@@ -71,7 +71,7 @@ Di foto lapangan dengan sudut lebar, sebagian pekerja masih terlewat karena ukur
 ### RF-DETR
 
 Alur latihan, simpan, muat ulang, dan penilaian sudah dijalankan untuk satu epoch dengan 8 foto dan tanpa bobot awal.
-Jadi kodenya jalan, tetapi akurasinya belum diketahui. Unduhan bobot awal diblokir di tempat paket ini disusun, jadi komputer latihan butuh akses internet saat pertama kali.
+Jadi kodenya jalan, tetapi akurasinya belum diketahui. Download bobot awal diblokir di tempat paket ini disusun, jadi komputer latihan butuh akses internet saat pertama kali.
 
 ## Peluang hazard per pekerjaan
 

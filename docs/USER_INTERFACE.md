@@ -1,4 +1,4 @@
-# Antarmuka
+# User interface
 
 Dashboard ini dibuat sebagai ruang pantau. Gambar kamera menjadi bagian terbesar, latarnya gelap, dan keputusan bisa diambil dengan satu tombol. Zona di gambar dan alur alert mengikuti dokumentasi [Ultralytics](https://docs.ultralytics.com/solutions/), yaitu Region Counting, TrackZone, dan Security Alarm.
 
@@ -13,7 +13,7 @@ Dashboard ini dibuat sebagai ruang pantau. Gambar kamera menjadi bagian terbesar
 | Kamera | QHSE, IT | Izin, masa berlaku, dan zona bahaya setiap kamera |
 | Alert Foreman | Foreman | Alert yang dikirim saat mode live |
 
-![Halaman Kamera](gambar/kamera.png)
+![Halaman Kamera](images/camera.png)
 
 ## Aturan tampilan
 
@@ -31,4 +31,4 @@ Dashboard ini dibuat sebagai ruang pantau. Gambar kamera menjadi bagian terbesar
 | `style.css` | Warna dan tata letak. Warna utama ada di `:root` |
 | `ui.js` | Akses API, format angka, dan dialog |
 
-Tidak ada proses build. Simpan file, lalu muat ulang browser. Tombol yang tidak boleh dipakai suatu peran disembunyikan atau dimatikan, dan server tetap memeriksa ulang perannya.
+Tidak ada proses build. Simpan file, lalu muat ulang browser. Tombol yang tidak boleh dipakai suatu role disembunyikan atau dimatikan, dan server tetap memeriksa ulang perannya.

@@ -3,7 +3,7 @@
   python -m pbmm.qhse.train yolo   --data datasets/ppe/data.yaml --weights yolo11s.pt
   python -m pbmm.qhse.train rfdetr --data datasets/ppe/data.yaml --out models/ppe_pbmm.pth
 
-YOLO memakai AGPL-3.0 atau Enterprise License. RF-DETR Small memakai Apache-2.0. Baca docs/LISENSI.md.
+YOLO memakai AGPL-3.0 atau Enterprise License. RF-DETR Small memakai Apache-2.0. Baca docs/LICENSES.md.
 """
 
 import argparse

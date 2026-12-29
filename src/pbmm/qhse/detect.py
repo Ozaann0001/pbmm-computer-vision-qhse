@@ -37,7 +37,7 @@ def _keep_known(raw: list[Detection]) -> list[Detection]:
 
 
 class UltralyticsDetector:
-    """YOLO dari Ultralytics. AGPL-3.0 atau Enterprise License, lihat docs/LISENSI.md."""
+    """YOLO dari Ultralytics. AGPL-3.0 atau Enterprise License, lihat docs/LICENSES.md."""
 
     def __init__(self, weights: Path, image_size: int):
         from ultralytics import YOLO, settings
@@ -75,6 +75,6 @@ class RfdetrDetector:
 def load(cfg: dict) -> Detector:
     weights = Path(cfg["weights"])
     if not weights.exists():
-        raise FileNotFoundError(f"Bobot model {weights} tidak ada. Lihat docs/PELATIHAN_MODEL.md.")
+        raise FileNotFoundError(f"Bobot model {weights} tidak ada. Lihat docs/MODEL_TRAINING.md.")
     kinds = {"ultralytics": UltralyticsDetector, "rfdetr": RfdetrDetector}
     return kinds[cfg["backend"]](weights, cfg["image_size"])

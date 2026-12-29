@@ -1,4 +1,4 @@
-# Operasi harian
+# Operations
 
 ## Jadwal
 
@@ -7,12 +7,12 @@ Container `jobs` menghitung ulang alert dan menghapus gambar QHSE lama setiap ja
 | Kapan | Siapa | Apa |
 |---|---|---|
 | Setiap shift | QHSE | Cek antrean hazard, tandai benar atau salah |
-| Setiap bulan | IT | Uji restore backup, pasang update keamanan |
+| Setiap bulan | IT | Uji restore backup, pasang security update |
 
-## Kunci akses
+## API key
 
-Buat satu kunci untuk satu orang, bukan satu kunci per peran. Nama pada kunci tercatat saat hazard diverifikasi.
-Untuk mencabut akses, hapus kuncinya dari `PBMM_API_KEYS` di `.env`, lalu jalankan `docker compose up -d`.
+Buat satu API key untuk satu orang, bukan satu API key per role. Nama pada API key tercatat saat hazard diverifikasi.
+Untuk mencabut akses, hapus API key-nya dari `PBMM_API_KEYS` di `.env`, lalu jalankan `docker compose up -d`.
 
 ## Kamera
 
@@ -32,12 +32,12 @@ Aplikasi menolak mode `live` kalau nama itu kosong.
 3. Jalankan `docker compose --profile kamera restart kamera`.
 4. Cek antrean QHSE. Kalau hasilnya lebih buruk, kembalikan file lama.
 
-## Keamanan
+## Security
 
 - Isi `.env` hanya di server. File itu, data perusahaan, foto, model, dan backup sudah dikecualikan dari git. Jalankan `chmod 600 .env`.
-- Kalau kunci atau password pernah masuk git atau chat, ganti segera. Menghapus filenya saja tidak cukup.
+- Kalau API key atau password pernah masuk git atau chat, ganti segera. Menghapus filenya saja tidak cukup.
 - Aplikasi hanya terbuka di `127.0.0.1`. Pasang reverse proxy HTTPS di depannya, batasi ukuran upload di proxy (30 MB cukup), dan batasi percobaan masuk per alamat IP.
-- `PBMM_DEV=1` membuka semua akses tanpa kunci. Jangan dipakai di server.
+- `PBMM_DEV=1` membuka semua akses tanpa API key. Jangan dipakai di server.
 - Buka file model hanya dari sumber internal, karena file `.joblib` dan `.pt` bisa menjalankan kode saat dibuka.
 - Alamat kamera berisi password, jadi simpan di `.env`. Aplikasi menolak alamat dengan password yang ditulis di `configs/qhse.yaml`.
 
@@ -57,11 +57,11 @@ docker compose start web jobs
 
 Backup storage berisi foto pekerja. Simpan dengan akses terbatas dan hapus sesuai masa simpan yang sama.
 
-## Kalau ada masalah
+## Troubleshooting
 
 | Gejala | Cek |
 |---|---|
 | Web tidak healthy | `docker compose logs web` |
-| Semua orang ditolak masuk | `PBMM_API_KEYS`: format `nama:peran:kunci`, kunci minimal 24 karakter |
+| Semua orang ditolak masuk | `PBMM_API_KEYS`: format `name:role:key`, API key minimal 24 karakter |
 | Alert tidak terkirim | `ALERT_WEBHOOK_URL`. Alert yang gagal dikirim ulang pada jadwal berikutnya |
 | Kamera berhenti dengan pesan izin | Masa berlaku izin di `configs/qhse.yaml` |

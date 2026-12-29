@@ -19,7 +19,7 @@ dependencies = [
 
 [project.optional-dependencies]
 postgres = ["psycopg[binary]>=3.2"]
-# AGPL-3.0 atau Enterprise License. Baca docs/LISENSI.md sebelum dipasang.
+# AGPL-3.0 atau Enterprise License. Baca docs/LICENSES.md sebelum dipasang.
 yolo = ["ultralytics>=8.3"]
 # Apache-2.0 untuk ukuran Nano sampai Large.
 rfdetr = ["rfdetr[train]>=1.14"]

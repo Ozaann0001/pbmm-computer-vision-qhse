@@ -7,13 +7,13 @@
 ![FastAPI](https://img.shields.io/badge/API-FastAPI-009688)
 ![PostgreSQL 16](https://img.shields.io/badge/database-PostgreSQL%2016-4169e1)
 
-![Pekerja tanpa helmet dan pekerja di zona alat berat ditandai, lalu matriks L x S memberi bobot 12](docs/gambar/kamera-ke-risiko.svg)
+![Pekerja tanpa helmet dan pekerja di zona alat berat ditandai, lalu matriks L x S memberi bobot 12](docs/images/camera-to-risk.svg)
 
-## Kenapa dibuat
+## Background
 
 Satu pengawas tidak bisa melihat semua area kerja sepanjang shift. Kamera membantu melihat, tetapi alert yang terlalu sering akan diabaikan. Karena itu setiap kejadian diberi bobot, dicek oleh Foreman atau QHSE, dan baru dikirim sebagai alert setelah matriks risikonya disetujui HSE.
 
-## Fitur
+## Features
 
 | Fitur | Penjelasan |
 |---|---|
@@ -24,7 +24,7 @@ Satu pengawas tidak bisa melihat semua area kerja sepanjang shift. Kamera memban
 | Privasi | Kamera tidak merekam tanpa izin yang berlaku. Identitas pekerja tidak disimpan, dan gambar dihapus setelah masa simpan |
 | Mode shadow | Hazard dicatat tanpa mengirim alert, sampai HSE menyetujui matriks |
 
-## Cara kerja
+## How it works
 
 ```mermaid
 flowchart LR
@@ -39,15 +39,15 @@ flowchart LR
   V --> J[Peluang per pekerjaan]
 ```
 
-## Tampilan
+## Screenshots
 
-![Halaman Kamera](docs/gambar/kamera.png)
+![Halaman Kamera](docs/images/camera.png)
 
-![Halaman Peluang per pekerjaan](docs/gambar/peluang.png)
+![Halaman Peluang per pekerjaan](docs/images/hazard-probability.png)
 
-Gambar diambil dari sistem yang masih kosong. Isi tiap halaman dijelaskan di [docs/ANTARMUKA.md](docs/ANTARMUKA.md).
+Gambar diambil dari sistem yang masih kosong. Isi tiap halaman dijelaskan di [docs/USER_INTERFACE.md](docs/USER_INTERFACE.md).
 
-## Mulai
+## Getting started
 
 Butuh Python 3.12 atau lebih baru.
 
@@ -63,7 +63,7 @@ PBMM_DEV=1 uvicorn pbmm.api.app:app --port 8003
 ```
 
 Buka http://localhost:8003. Dashboard masih kosong sampai datanya dimuat.
-`PBMM_DEV=1` membuka semua akses tanpa kunci, jadi pakai hanya di laptop developer.
+`PBMM_DEV=1` membuka semua akses tanpa API key, jadi pakai hanya di laptop developer.
 Di PowerShell, jalankan `$env:PBMM_DEV=1` lebih dulu, lalu perintah `uvicorn` tanpa awalan itu.
 
 ### Memuat data asli
@@ -75,12 +75,12 @@ Repository ini tidak berisi data perusahaan. Data dan konfigurasi asli dikirim t
 3. Muat datanya:
 
 ```bash
-pip install -e ".[rfdetr]"        # atau .[yolo], baca docs/LISENSI.md dulu
+pip install -e ".[rfdetr]"        # atau .[yolo], baca docs/LICENSES.md dulu
 # Salin model ke models/, lalu isi izin dan source kamera di data/configs/qhse.yaml
 pbmm camera CAM-01
 ```
 
-## Jalankan di server
+## Deployment
 
 ```bash
 cp .env.example .env          # isi POSTGRES_PASSWORD, PBMM_API_KEYS, dan CONFIG_DIR=./data/configs
@@ -88,11 +88,11 @@ docker compose up -d --build
 docker compose ps             # web harus healthy
 ```
 
-Aplikasi hanya terbuka di `127.0.0.1:8003`. Pasang reverse proxy HTTPS di depannya. Backup dan restore ada di [docs/OPERASI.md](docs/OPERASI.md).
+Aplikasi hanya terbuka di `127.0.0.1:8003`. Pasang reverse proxy HTTPS di depannya. Backup dan restore ada di [docs/OPERATIONS.md](docs/OPERATIONS.md).
 
-## Perintah
+## Commands
 
-| Perintah | Kegunaan |
+| Command | Kegunaan |
 |---|---|
 | `pbmm camera CAM-01` | Jalankan deteksi untuk satu kamera |
 | `pbmm import pekerjaan file.csv` | Import catatan pekerjaan. Jenis lain: insiden |
@@ -109,27 +109,27 @@ Aplikasi hanya terbuka di `127.0.0.1:8003`. Pasang reverse proxy HTTPS di depann
 | Matriks risiko dan shift | Masih contoh. Mode live ditolak sampai HSE mengisi persetujuan |
 | Peluang per pekerjaan | Kode siap. Butuh minimal 10 pekerjaan tercatat |
 
-## Dokumentasi
+## Documentation
 
 | Dokumen | Isi |
 |---|---|
-| [ARSITEKTUR](docs/ARSITEKTUR.md) | Arsitektur dan peta kode |
-| [ANTARMUKA](docs/ANTARMUKA.md) | Isi dan pengguna tiap halaman |
-| [API](docs/API.md) | Daftar endpoint dan peran yang boleh memakainya |
-| [PELATIHAN_MODEL](docs/PELATIHAN_MODEL.md) | Latihan model dan peluang per pekerjaan |
-| [PANDUAN_LABEL](docs/PANDUAN_LABEL.md) | Cara memberi label foto |
-| [OPERASI](docs/OPERASI.md) | Operasi harian, backup, dan restore |
-| [LISENSI](docs/LISENSI.md) | Lisensi kode dan komponen |
+| [ARCHITECTURE](docs/ARCHITECTURE.md) | Arsitektur dan struktur project |
+| [USER_INTERFACE](docs/USER_INTERFACE.md) | Isi dan pengguna tiap halaman |
+| [API](docs/API.md) | Daftar endpoint dan role yang boleh memakainya |
+| [MODEL_TRAINING](docs/MODEL_TRAINING.md) | Latihan model dan peluang per pekerjaan |
+| [LABELING_GUIDE](docs/LABELING_GUIDE.md) | Cara memberi label foto |
+| [OPERATIONS](docs/OPERATIONS.md) | Operasi harian, backup, dan restore |
+| [LICENSES](docs/LICENSES.md) | Lisensi kode dan komponen |
 
-Cara ikut mengembangkan ada di [CONTRIBUTING.md](CONTRIBUTING.md), pelaporan celah keamanan di [SECURITY.md](SECURITY.md), dan riwayat perubahan di [CHANGELOG.md](CHANGELOG.md).
+Cara ikut mengembangkan ada di [CONTRIBUTING.md](CONTRIBUTING.md), pelaporan vulnerability di [SECURITY.md](SECURITY.md), dan riwayat perubahan di [CHANGELOG.md](CHANGELOG.md).
 
-## Sistem terkait
+## Related repositories
 
 Setiap sistem berdiri sendiri, dengan database dan dashboard sendiri.
 
 - [PBMM Sistem Maintenance](https://github.com/Ozaann0001/pbmm-sistem-maintenance)
 - [PBMM Pengendalian Korosi](https://github.com/Ozaann0001/pbmm-pengendalian-korosi)
 
-## Lisensi
+## License
 
-Belum ada lisensi terbuka untuk kode di repository ini. Kode boleh dibaca, tetapi pemakaian di luar perusahaan perlu izin pemiliknya. Komponen pihak ketiga mengikuti lisensinya masing-masing, lihat [docs/LISENSI.md](docs/LISENSI.md).
+Belum ada lisensi terbuka untuk kode di repository ini. Kode boleh dibaca, tetapi pemakaian di luar perusahaan perlu izin pemiliknya. Komponen pihak ketiga mengikuti lisensinya masing-masing, lihat [docs/LICENSES.md](docs/LICENSES.md).

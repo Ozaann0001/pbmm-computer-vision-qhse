@@ -1,4 +1,4 @@
-# Lisensi
+# License
 
 Bagian ini ringkasan teknis, bukan nasihat hukum. Minta Legal memeriksa sebelum dipakai penuh.
 
@@ -18,6 +18,6 @@ Pakai YOLO hanya untuk pembanding, atau setelah perusahaan membeli Enterprise Li
 
 Paket `ultralytics` tidak dipasang otomatis. Paket itu hanya terpasang dengan `pip install -e ".[yolo]"`.
 
-## Atribusi
+## Attribution
 
 Ultralytics Construction-PPE Dataset, Ultralytics, CC BY 4.0. Dipakai untuk melatih `ppe_baseline.pt`. Gambar diperkecil ke 512 piksel dan pembagian datanya diubah.

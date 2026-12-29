@@ -1,9 +1,9 @@
-# Panduan label foto
+# Labeling guide
 
 ## APD dan pekerja
 
 Alat: CVAT atau Label Studio di server perusahaan. Bentuk: kotak. Export: format YOLO.
-Jangan mengunggah foto pekerja ke layanan label publik.
+Jangan upload foto pekerja ke layanan label publik.
 
 | Tahap | Kelas |
 |---|---|
