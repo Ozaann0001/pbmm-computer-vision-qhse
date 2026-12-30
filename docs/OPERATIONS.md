@@ -65,3 +65,11 @@ Backup storage berisi foto pekerja. Simpan dengan akses terbatas dan hapus sesua
 | Semua orang ditolak masuk | `PBMM_API_KEYS`: format `name:role:key`, API key minimal 24 karakter |
 | Alert tidak terkirim | `ALERT_WEBHOOK_URL`. Alert yang gagal dikirim ulang pada jadwal berikutnya |
 | Kamera berhenti dengan pesan izin | Masa berlaku izin di `configs/qhse.yaml` |
+
+## Memperbarui dependency
+
+Versi semua paket dikunci di `requirements.lock`, supaya server, CI, dan laptop developer memakai versi yang sama. Untuk memperbarui, jalankan perintah ini, lalu jalankan test sebelum commit.
+
+```bash
+uv pip compile pyproject.toml --extra postgres --extra dev --extra rfdetr --universal --python-version 3.13 --no-header --no-annotate --upgrade -o requirements.lock
+```

@@ -8,7 +8,7 @@ GPU NVIDIA dengan memori 12 GB atau lebih (usulan), Linux atau Windows dengan WS
 Pasang PyTorch sesuai versi CUDA dari [pytorch.org](https://pytorch.org/get-started/locally/), lalu:
 
 ```bash
-pip install -e ".[rfdetr,dev]"      # ganti ke yolo hanya setelah lisensinya disetujui
+pip install -c requirements.lock -e ".[rfdetr,dev]"      # ganti ke yolo hanya setelah lisensinya disetujui
 python -c "import torch; print(torch.cuda.is_available())"     # harus True
 ```
 

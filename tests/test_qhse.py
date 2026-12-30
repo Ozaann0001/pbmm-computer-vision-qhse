@@ -153,7 +153,10 @@ def test_run_camera_reads_video(tmp_path, cfg, monkeypatch):
     cfg["cameras"][0]["source"] = str(path)
     monkeypatch.setattr(pipeline.config, "load", lambda _: cfg)
     monkeypatch.setattr(pipeline, "load", lambda _: Fake([]))
+    sends = []
+    monkeypatch.setattr(pipeline.alerts, "deliver", sends.append)
     assert pipeline.run_camera("CAM-01", sample_fps=2) == 6
+    assert len(sends) == 1  # webhook yang mati tidak boleh ditunggu di setiap frame
 
 
 def test_dataset_split_keeps_groups_apart(tmp_path):

@@ -148,7 +148,7 @@ def run_camera(camera_id: str, sample_fps: float = 2.0, max_frames: int | None =
     runner = CameraRunner(cam, load(cfg["detection"]), cfg)
     source = camera_source(cam)
     live = isinstance(source, int) or "://" in str(source)
-    began, done, wait = now(), 0, 2.0
+    began, done, wait, retry_at = now(), 0, 2.0, 0.0
     while True:
         cap = cv2.VideoCapture(source)
         fps = cap.get(cv2.CAP_PROP_FPS) or 25
@@ -165,8 +165,11 @@ def run_camera(camera_id: str, sample_fps: float = 2.0, max_frames: int | None =
                 next_at, wait = clock.monotonic() + 1 / sample_fps, 2.0
                 check_permit(cam, date.today())
                 with session() as s:
-                    runner.process(s, frame, now() if live else began + timedelta(seconds=i / fps))
-                    alerts.deliver(s)
+                    events = runner.process(s, frame, now() if live else began + timedelta(seconds=i / fps))
+                    s.commit()  # kejadian disimpan dulu, webhook yang lambat tidak boleh menghilangkannya
+                    if events or clock.monotonic() >= retry_at:
+                        alerts.deliver(s)
+                        retry_at = clock.monotonic() + 60
                 done += 1
                 if max_frames and done >= max_frames:
                     cap.release()

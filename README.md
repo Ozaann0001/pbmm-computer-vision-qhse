@@ -55,7 +55,7 @@ Butuh Python 3.12 atau lebih baru.
 git clone https://github.com/Ozaann0001/pbmm-computer-vision-qhse.git
 cd pbmm-computer-vision-qhse
 python -m venv .venv && source .venv/bin/activate     # Windows: .venv\Scripts\activate
-pip install -e ".[dev]"
+pip install -c requirements.lock -e ".[dev]"
 pytest -q
 
 pbmm init
@@ -75,7 +75,7 @@ Repository ini tidak berisi data perusahaan. Data dan konfigurasi asli dikirim t
 3. Muat datanya:
 
 ```bash
-pip install -e ".[rfdetr]"        # atau .[yolo], baca docs/LICENSES.md dulu
+pip install -c requirements.lock -e ".[rfdetr]"        # atau .[yolo], baca docs/LICENSES.md dulu
 # Salin model ke models/, lalu isi izin dan source kamera di data/configs/qhse.yaml
 pbmm camera CAM-01
 ```
