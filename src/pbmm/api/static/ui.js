@@ -19,6 +19,13 @@ export const fmt = (v, d = 0) => (v == null ? "-" : v.toLocaleString("id-ID", { 
 export const pct = (v) => (v == null ? "-" : `${fmt(v * 100, 1)}%`);
 export const day = (v) => (v ? new Date(v).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" }) : "-");
 export const time = (v) => new Date(`${v}Z`).toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" });
+// Umur pekerjaan dalam hari kalender. Server menyimpan waktu dalam UTC.
+export const age = (created) => {
+  const from = new Date(/Z|[+-]\d\d:\d\d$/.test(created) ? created : `${created}Z`);
+  const days = Math.round((new Date().setHours(0, 0, 0, 0) - from.setHours(0, 0, 0, 0)) / 864e5);
+  return days < 1 ? "Masuk hari ini" : `Terbuka ${days} hari`;
+};
+export const oldest = (rows) => [...rows].sort((a, b) => a.created.localeCompare(b.created));
 export const can = (...roles) => state.me.role === "admin" || roles.includes(state.me.role);
 
 export async function api(path, opt = {}) {
@@ -103,6 +110,8 @@ export function router(pages, draw) {
     try {
       state.me ||= await api("me");
       await draw(page, arg);
+      const nav = $("#nav"), on = nav.querySelector('[aria-current="page"]');  // di HP menu bisa digeser, jadi halaman aktif dibawa ke layar
+      if (on) nav.scrollLeft += on.getBoundingClientRect().left - nav.getBoundingClientRect().left - 24;
     } catch (e) {
       $("#main").replaceChildren(el("p", { class: "empty" }, e.message));
     }

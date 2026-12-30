@@ -9,6 +9,8 @@ from ..core.db import Base
 
 
 class HazardEvent(Base):
+    """Hazard yang terlihat kamera, bobot risikonya, dan hasil pengecekan orang."""
+
     __tablename__ = "hazard_events"
     id: Mapped[int] = mapped_column(primary_key=True)
     camera: Mapped[str] = mapped_column(String(32), index=True)

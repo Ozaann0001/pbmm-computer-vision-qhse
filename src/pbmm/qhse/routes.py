@@ -54,7 +54,7 @@ def setup(s: Session = Depends(get_session), _: User = Depends(need("qhse", "for
     cams = []
     for c in cfg["cameras"]:
         try:
-            check_permit(c, date.today())
+            check_permit(c, db.today())
             problem = None
         except NotAllowed as e:
             problem = str(e).split(": ", 1)[-1]

@@ -14,7 +14,7 @@ import numpy as np
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from ..core import config
+from ..core import config, db
 from . import recommend
 from .tables import HazardEvent, Incident, JobLog, PpeCount
 
@@ -56,7 +56,7 @@ def add_incident(s: Session, number: str, job: str, day: date, kind: str, by: st
         raise ValueError(f"Pekerjaan '{job}' tidak ada di configs/qhse.yaml")
     if kind not in ("insiden", "near_miss"):
         raise ValueError("Jenis harus insiden atau near_miss")
-    if day > date.today():
+    if day > db.today():
         raise ValueError("Tanggal di masa depan")
     if not number.strip():
         raise ValueError("Nomor laporan kosong")

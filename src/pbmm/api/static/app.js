@@ -1,5 +1,5 @@
 // Ruang pantau QHSE. Zona di kamera dan alert mengikuti dokumentasi Ultralytics (Region Counting, TrackZone, Security Alarm).
-import { $, act, api, ask, can, day, el, fmt, pct, picture, router, state, svg, time, toast } from "./ui.js";
+import { $, act, age, api, ask, can, day, el, fmt, oldest, pct, picture, router, state, svg, time, toast } from "./ui.js";
 
 const PAGES = { pantau: ["Pantau", watch], pekerjaan: ["Peluang per pekerjaan", jobs], rekap: ["Rekap shift", recap], riwayat: ["Riwayat", log], kamera: ["Kamera", cameras], alert: ["Alert Foreman", alerts] };
 const ITEMS = { helmet: "Safety helmet", gloves: "Sarung tangan", boots: "Safety shoes", goggle: "Goggle", vest: "Rompi" };
@@ -174,7 +174,7 @@ async function alerts() {
   });
   return [
     el("h2", {}, "Alert Foreman"), el("p", { class: "muted" }, "Foreman mengecek ke lokasi dan menghentikan pekerjaan kalau hazard benar."),
-    rows.length ? rows.map((a) => el("section", { class: "panel bar" }, el("div", { style: "flex:1 1 300px" }, el("h3", {}, a.subject), el("p", { style: "margin:0" }, a.message), el("p", { class: "muted", style: "margin:0" }, `PIC ${a.pic}. ${a.status === "ack" ? `Ditangani ${a.handled_by}.` : a.source}`)),
+    rows.length ? oldest(rows).map((a) => el("section", { class: "panel bar" }, el("div", { style: "flex:1 1 300px" }, el("h3", {}, a.subject), el("p", { style: "margin:0" }, a.message), el("p", { class: "muted", style: "margin:0" }, `PIC ${a.pic}. ${age(a.created)}. ${a.status === "ack" ? `Ditangani ${a.handled_by}.` : a.source}`)),
       el("div", { class: "seg" }, a.status === "open" && el("button", { class: "yes", onclick: move(a, "ack") }, "Saya ke lokasi"), el("button", { onclick: move(a, "closed") }, "Tutup"))))
       : el("p", { class: "empty" }, setup.mode === "live" ? "Tidak ada alert aktif." : "Sistem masih dalam mode shadow, jadi hazard hanya dicatat. Alert mulai dikirim setelah matriks risiko disetujui HSE dan mode diubah ke live."),
   ];

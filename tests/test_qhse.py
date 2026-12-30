@@ -6,7 +6,7 @@ import numpy as np
 import pytest
 from sqlalchemy import select
 
-from pbmm.core import config
+from pbmm.core import config, db
 from pbmm.core.db import Alert, now
 from pbmm.qhse import dataset, evaluate, hazards, pipeline, recommend
 from pbmm.qhse.detect import Detection
@@ -174,7 +174,7 @@ def test_dataset_split_keeps_groups_apart(tmp_path):
 
 
 def test_permit_dates_accept_yaml_dates():
-    pipeline.check_permit({"id": "C", "permit": {"number": "1", "valid_until": date(2999, 1, 1)}}, date.today())
+    pipeline.check_permit({"id": "C", "permit": {"number": "1", "valid_until": date(2999, 1, 1)}}, db.today())
 
 
 def test_average_precision_known_answers():

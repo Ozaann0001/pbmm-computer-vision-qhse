@@ -11,7 +11,7 @@ import numpy as np
 from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session
 
-from ..core import alerts, config
+from ..core import alerts, config, db
 from ..core.db import Alert, now, session
 from . import hazards, recommend
 from .detect import Detector, load
@@ -66,7 +66,7 @@ def recent_count(s: Session, camera: str, kind: str, at: datetime, days: int) ->
 
 class CameraRunner:
     def __init__(self, cam: dict, detector: Detector, cfg: dict):
-        check_permit(cam, date.today())
+        check_permit(cam, db.today())
         self.mode = check_mode(cfg)
         self.cam, self.detector, self.cfg = cam, detector, cfg
         d = cfg["detection"]
@@ -143,7 +143,7 @@ def run_camera(camera_id: str, sample_fps: float = 2.0, max_frames: int | None =
     cam = next((c for c in cfg["cameras"] if c["id"] == camera_id), None)
     if cam is None:
         raise ValueError(f"Kamera {camera_id} tidak ada di configs/qhse.yaml")
-    check_permit(cam, date.today())
+    check_permit(cam, db.today())
     check_mode(cfg)
     runner = CameraRunner(cam, load(cfg["detection"]), cfg)
     source = camera_source(cam)
@@ -163,7 +163,7 @@ def run_camera(camera_id: str, sample_fps: float = 2.0, max_frames: int | None =
                 if not ok:
                     break
                 next_at, wait = clock.monotonic() + 1 / sample_fps, 2.0
-                check_permit(cam, date.today())
+                check_permit(cam, db.today())
                 with session() as s:
                     events = runner.process(s, frame, now() if live else began + timedelta(seconds=i / fps))
                     s.commit()  # kejadian disimpan dulu, webhook yang lambat tidak boleh menghilangkannya
